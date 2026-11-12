@@ -544,3 +544,15 @@ When a decision is confirmed or revised:
 | D-171 | 2026-11-04 | Design freeze and next section | Freeze **Project Management Capabilities V5** and proceed to **Experience in Action**, referencing ABB, Fibra, Aton and Telenge Experience content. | Accepted (sequence) | Visual approval does not independently confirm build, commit/push, live deployment, accessibility or evidence review. |
 
 **Implementation target:** `src/components/expertise/ProjectManagementCapabilities.astro`, imported into `src/pages/project-management.astro`. Preserve previously approved sections. Earlier notes that Capabilities was only a future task are superseded for design status, not retroactively changed.
+
+
+## Project & Program Management — Competencies in Action V7 approval (2026-11-12)
+
+| ID | Date | Topic | Decision / direction | Status | Rationale / notes |
+| --- | --- | --- | --- | --- | --- |
+| D-172 | 2026-11-12 | Competencies in Action scope | Approve the **V7** competency matrix for MVP v1.0, showing **six competencies** across **Telenge, Aton, Fibra Engenharia and ABB**. | Accepted (content/visual design) | Preserve the exact reviewed competency labels and matrix assignments; do not reconstruct unprovided cell values from assumptions. |
+| D-173 | 2026-11-12 | Matrix scale and interpretation | Keep **Supporting / Significant / Central** as relative levels of responsibility importance, **not proficiency**; retain legend and explanatory note. | Accepted (content) | Prevent a misleading skills-rating interpretation. |
+| D-174 | 2026-11-12 | Responsive design and freeze | Approve **V7 desktop and mobile** presentation, with no horizontal scrolling on mobile. Freeze visual changes unless requested. | Accepted (final visual iteration) | User explicitly approved the reviewed iteration. |
+| D-175 | 2026-11-12 | Release boundary | Update documentation and validate build, Git diff, commit/push and live deployment separately. | Accepted (release process) | Visual approval alone does not confirm installation, deployment, accessibility or underlying data verification. |
+
+**Baseline:** Competencies in Action V7. Earlier planning references to **Experience in Action** as the next section remain historical; this checkpoint records the newly approved section without asserting that those older plans were implemented.

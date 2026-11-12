@@ -480,3 +480,16 @@ This was a **project-planning metadata and issue-documentation update**, not a c
 **Status:** V5 content and visual design accepted for desktop and mobile. Do not change this section without a new request. This does not establish successful build, Git commit/push, deployment, accessibility compliance or claim validation.
 
 **Next section:** **Experience in Action**, connecting ABB, Fibra Engenharia, Aton Engenharia and Telenge to their already published Experience chapters, without duplicating full case studies.
+
+
+## Project & Program Management — Competencies in Action V7 approved (2026-11-12)
+
+**Competencies in Action** is accepted for the MVP v1.0 after desktop and mobile visual review. This section presents a qualitative matrix of **six competencies** across **Telenge, Aton, Fibra Engenharia and ABB**.
+
+- **Relative responsibility levels:** **Supporting**, **Significant**, and **Central**. These describe the relative importance of each competency in the role at each company, **not a measure of personal proficiency**.
+- **Visual baseline:** preserve the reviewed **V7** matrix, legend, explanatory note and responsive layout, including **no horizontal scrolling** on mobile.
+- **Design freeze:** no further visual adjustments unless explicitly requested.
+
+**Release boundary:** Desktop/mobile visual approval does not verify a successful production build, local installation, Git commit/push, GitHub Actions deployment, accessibility or evidence review. The local repository is not available in this workspace; confirm exact component filename and matrix values against the approved V7 source before any code change.
+
+**Next actions:** update project documentation, run `npm run build`, inspect Git changes, publish intentionally changed files and verify the live page.

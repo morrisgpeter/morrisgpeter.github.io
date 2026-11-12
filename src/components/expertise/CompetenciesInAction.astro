@@ -1,0 +1,168 @@
+---
+// Qualitative, retrospective emphasis of responsibilities — not a proficiency score.
+const companies = [
+  { name: 'Telenge', logo: '/images/telenge/telenge-logo.png' },
+  { name: 'Aton Engenharia', logo: '/images/aton/aton-logo.svg' },
+  { name: 'Fibra Engenharia', logo: '/images/fibra-engenharia-logo.png' },
+  { name: 'ABB', logo: '/images/abb_logo.png' },
+] as const;
+const capabilities = [
+  'Planning & Project Controls',
+  'Risk & Opportunity Management',
+  'Stakeholder & Matrix Leadership',
+  'Contract & Change Management',
+  'Governance & Portfolio Management',
+  'Lessons Learned & Continuous Improvement',
+] as const;
+type Level = 'Supporting' | 'Significant' | 'Central';
+const ratings: Record<string, Level[]> = {
+  'Telenge': ['Central', 'Supporting', 'Significant', 'Supporting', 'Supporting', 'Significant'],
+  'Aton Engenharia': ['Central', 'Central', 'Central', 'Significant', 'Central', 'Significant'],
+  'Fibra Engenharia': ['Significant', 'Central', 'Central', 'Central', 'Central', 'Significant'],
+  'ABB': ['Central', 'Central', 'Central', 'Significant', 'Significant', 'Central'],
+};
+const levels: Level[] = ['Supporting', 'Significant', 'Central'];
+const count: Record<Level, number> = { Supporting: 1, Significant: 2, Central: 3 };
+---
+<section class="cia" aria-labelledby="cia-heading">
+  <div class="cia__wrap">
+    <header class="cia__header">
+      <p class="cia__eyebrow">COMPETENCIES IN ACTION</p>
+      <h2 id="cia-heading">Applying Capabilities Across My Career</h2>
+      <p>How management responsibilities varied across my professional career.</p>
+    </header>
+
+    <!-- Desktop: compact comparison grid. -->
+    <div class="cia__desktop">
+      <table class="cia__table">
+        <thead>
+          <tr>
+            <th scope="col">Management Capability</th>
+            {companies.map(company => (
+              <th scope="col">
+                <img src={company.logo} alt={company.name} loading="lazy" decoding="async" />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {capabilities.map((capability, row) => (
+            <tr>
+              <th scope="row">{capability}</th>
+              {companies.map(company => {
+                const level = ratings[company.name][row];
+                return (
+                  <td aria-label={`${company.name}: ${level}`} title={`${company.name} · ${capability}: ${level}`}>
+                    <span class:list={['cia__segments', `cia__segments--${level.toLowerCase()}`]} aria-hidden="true">
+                      {[1, 2, 3].map(i => <span class:list={['cia__segment', { 'cia__segment--filled': i <= count[level] }]} />)}
+                    </span>
+                    <span class="cia__sr-only">{level}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile: one compact matrix; company headings appear only once. -->
+    <div class="cia__mobile">
+      <div class="cia__mobile-matrix" role="table" aria-label="Management capabilities by company">
+        <div class="cia__mobile-head" role="row">
+          <span role="columnheader">Capability</span>
+          {companies.map(company => (
+            <span role="columnheader" title={company.name}>{company.name === 'Aton Engenharia' ? 'Aton' : company.name === 'Fibra Engenharia' ? 'Fibra' : company.name}</span>
+          ))}
+        </div>
+        {capabilities.map((capability, row) => (
+          <div class="cia__mobile-row" role="row">
+            <span class="cia__mobile-label" role="rowheader">{capability}</span>
+            {companies.map(company => {
+              const level = ratings[company.name][row];
+              return (
+                <span class="cia__mobile-cell" role="cell" aria-label={`${company.name}: ${level}`} title={`${company.name} · ${capability}: ${level}`}>
+                  <span class:list={['cia__segments', `cia__segments--${level.toLowerCase()}`]} aria-hidden="true">
+                    {[1, 2, 3].map(i => <span class:list={['cia__segment', { 'cia__segment--filled': i <= count[level] }]} />)}
+                  </span>
+                  <span class="cia__sr-only">{level}</span>
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="cia__legend" aria-label="Relative emphasis legend">
+      {levels.map(level => (
+        <span class="cia__legend-item">
+          <span class:list={['cia__segments', `cia__segments--${level.toLowerCase()}`]} aria-hidden="true">
+            {[1, 2, 3].map(i => <span class:list={['cia__segment', { 'cia__segment--filled': i <= count[level] }]} />)}
+          </span>
+          {level}
+        </span>
+      ))}
+    </div>
+    <p class="cia__note">Segments show the relative emphasis of responsibilities within each professional experience, not proficiency.</p>
+  </div>
+</section>
+<style>
+  .cia{padding:14px 0 44px;background:#fff;color:#173b68;min-width:0;max-width:100%;overflow-x:clip;box-sizing:border-box}
+  .cia__wrap{width:min(1200px,calc(100% - 40px));max-width:100%;min-width:0;margin:auto;box-sizing:border-box}
+  .cia__header{margin-bottom:22px}
+  .cia__eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;color:#267a9d;margin:0 0 10px}
+  .cia__header h2{font-size:clamp(24px,2.2vw,30px);line-height:1.2;letter-spacing:-.025em;margin:0 0 12px;max-width:100%;overflow-wrap:anywhere}
+  .cia__header>p:last-child{max-width:780px;margin:0;font-size:14px;line-height:1.55;color:#52677c}
+  .cia__desktop{border:1px solid #d7e6f4;border-radius:16px;overflow:hidden}
+  .cia__table{width:100%;border-collapse:collapse;table-layout:fixed}
+  .cia__table th:first-child{width:39%;text-align:left}
+  .cia__table thead th{height:60px;background:#f1f7fc;border-bottom:1px solid #d7e6f4;padding:9px 14px;font-size:13px;font-weight:800}
+  .cia__table thead th:first-child{padding-left:20px}
+  .cia__table thead img{display:block;max-width:110px;max-height:37px;width:auto;height:auto;object-fit:contain;margin:auto}
+  .cia__table tbody th,.cia__table tbody td{height:47px;border-bottom:1px solid #e8eef5}
+  .cia__table tbody tr:last-child th,.cia__table tbody tr:last-child td{border-bottom:0}
+  .cia__table tbody th{padding:9px 20px;text-align:left;font-size:13px;font-weight:650;line-height:1.35}
+  .cia__table tbody td{text-align:center;padding:7px 8px}
+  .cia__segments{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;white-space:nowrap}
+  .cia__segment{display:block;width:15px;height:9px;border-radius:2px;background:#e9eff5}
+  .cia__segments--supporting .cia__segment--filled{background:#A9C7E5}
+  .cia__segments--significant .cia__segment--filled{background:#568DBB}
+  .cia__segments--central .cia__segment--filled{background:#173B68}
+  .cia__legend{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;column-gap:24px;row-gap:12px;margin:19px 0 9px}
+  .cia__legend-item{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:650;color:#385a77}
+  .cia__note{font-size:12px;line-height:1.5;color:#667a8d;text-align:center;max-width:760px;margin:0 auto}
+  .cia__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .cia__mobile{display:none;min-width:0;max-width:100%}
+  @media(max-width:720px){
+    .cia{padding:12px 0 32px}
+    .cia__wrap{width:calc(100% - 32px);max-width:100%;min-width:0}
+    .cia__header{margin-bottom:16px}
+    .cia__header h2{overflow-wrap:break-word;font-size:clamp(23px,6vw,29px)}
+    .cia__desktop{display:none}
+    .cia__mobile{display:block}
+    .cia__mobile-matrix{border:1px solid #d7e6f4;border-radius:12px;overflow:hidden;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+    .cia__mobile-head,.cia__mobile-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));align-items:center}
+    .cia__mobile-head{background:#f1f7fc;min-height:42px;border-bottom:1px solid #d7e6f4}
+    .cia__mobile-head span{font-size:clamp(8px,2.35vw,10px);font-weight:750;text-align:center;color:#173b68;min-width:0;overflow-wrap:anywhere}
+    .cia__mobile-head span:first-child{text-align:left;padding-left:10px}
+    .cia__mobile-row{min-height:56px;border-bottom:1px solid #e8eef5}
+    .cia__mobile-row:last-child{border-bottom:0}
+    .cia__mobile-label{padding:8px 4px 8px 9px;font-size:clamp(10px,2.5vw,11px);line-height:1.3;font-weight:650;min-width:0;overflow-wrap:anywhere}
+    .cia__mobile-cell{text-align:center;min-width:0;display:flex;justify-content:center;align-items:center}
+    .cia__mobile-cell .cia__segments{gap:2px}
+    .cia__mobile-cell .cia__segment{width:clamp(5px,1.8vw,9px);height:7px;border-radius:2px}
+    .cia__legend{column-gap:12px;row-gap:8px;margin:15px 0 9px}
+    .cia__legend-item{font-size:11px;gap:5px}
+    .cia__legend-item .cia__segment{width:10px;height:7px}
+    .cia__legend-item .cia__segments{gap:2px}
+    .cia__note{font-size:11px}
+  }
+  @media(max-width:360px){
+    .cia__mobile-head,.cia__mobile-row{grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr))}
+    .cia__mobile-head span{font-size:9px}
+    .cia__mobile-label{font-size:10px;padding-left:8px}
+    .cia__mobile-cell .cia__segment{width:6px;height:7px}
+    .cia__mobile-cell .cia__segments{gap:2px}
+  }
+</style>

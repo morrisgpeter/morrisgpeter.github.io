@@ -694,3 +694,18 @@ This section supersedes the older Section 03 release checklist and its statement
 - [ ] **Next design task:** **Experience in Action**, with concise links to ABB, Fibra Engenharia, Aton Engenharia and Telenge Experience sections; avoid duplicating their detailed narratives.
 
 **Status:** V5 visual/content approved on desktop and mobile. Build, commit and live deployment are not confirmed here. Prior roadmap lines identifying Capabilities as the next design task are historical and superseded by this checkpoint.
+
+
+## Project & Program Management — Competencies in Action V7 checkpoint (2026-11-12)
+
+- [x] Approve **Competencies in Action V7** for MVP v1.0 after desktop/mobile visual review.
+- [x] Retain **six competencies** and the four-company matrix (**Telenge, Aton, Fibra Engenharia, ABB**).
+- [x] Retain **Supporting / Significant / Central**, legend and explanatory note; clarify these are relative responsibility levels, **not proficiency ratings**.
+- [x] Approve mobile responsiveness **without horizontal scrolling** and freeze further visual changes unless requested.
+- [ ] Confirm the approved V7 source and its exact target component path in the local repository; do not change matrix assignments without review.
+- [ ] Run `npm run build`; inspect `git status` and `git diff`.
+- [ ] Stage intended source and updated `docs/` files; commit and push to `main`.
+- [ ] Verify GitHub Actions and the live page on desktop and mobile.
+- [ ] Complete accessibility, source-data and disclosure checks separately.
+
+**Status:** V7 visual/content approval confirmed; build and publication not independently confirmed. Earlier roadmap entries naming **Experience in Action** as the next task are historical and should be reconciled in a future planning pass, not silently erased.

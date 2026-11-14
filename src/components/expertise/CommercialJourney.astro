@@ -1,0 +1,224 @@
+---
+import { ChartNoAxesCombined } from '@lucide/astro';
+
+const stages = [
+  {
+    company: 'Telenge',
+    period: '1997–2003',
+    logo: '/images/telenge/telenge-logo.png',
+    focus: 'Contract Management',
+    detail: 'Contracts, customer interface and commercial management.',
+  },
+  {
+    company: 'Aton',
+    period: '2003–2012',
+    logo: '/images/aton/aton-symbol.svg',
+    focus: 'Business Development',
+    detail: 'New solutions and markets, including forest monitoring and structured cabling.',
+  },
+  {
+    company: 'Fibra',
+    period: '2012–2019',
+    logo: '/images/fibra logo.png',
+    focus: 'Sales Leadership',
+    detail: 'Co-founder; sales management and growth across automation, solar and services.',
+  },
+  {
+    company: 'ABB',
+    period: '2021–Present',
+    logo: '/images/abb_logo.png',
+    focus: 'Global Commercial & Delivery Alignment',
+    detail: 'Customer expectations, contractual commitments and delivery across global projects.',
+  },
+];
+---
+
+<section class="journey" aria-labelledby="journey-title">
+  <div class="journey__inner">
+    <div class="journey__intro">
+      <div class="journey__title-group">
+        <span class="journey__title-icon" aria-hidden="true">
+          <ChartNoAxesCombined size={30} strokeWidth={1.75} />
+        </span>
+        <h2 id="journey-title">My Commercial<br />{' '}Journey</h2>
+      </div>
+      <p class="journey__summary">
+        Experience spanning business development, sales, proposals and contract
+        management across different industries and global projects.
+      </p>
+    </div>
+
+    <ol class="journey__timeline" aria-label="Commercial experience by company">
+      {stages.map((stage) => (
+        <li class="journey__stage">
+          <span class="journey__milestone" aria-hidden="true">
+            <img src={stage.logo} alt="" loading="lazy" />
+          </span>
+          <h3>{stage.company}</h3>
+          <p class="journey__period">{stage.period}</p>
+          <p class="journey__focus">{stage.focus}</p>
+          <p class="journey__detail">{stage.detail}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey {
+    padding: 18px 0;
+    background: #f4f8fc;
+    color: #15345b;
+  }
+
+  .journey__inner {
+    width: min(1440px, 94%);
+    margin: 0 auto;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
+    align-items: center;
+    gap: 20px;
+    background: #fff;
+    border: 1px solid #dce8f3;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px #17365c08;
+  }
+
+  .journey__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .journey__title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .journey__title-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 46px;
+    height: 46px;
+    color: #1475b6;
+    background: #e5f2fb;
+    border-radius: 11px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(21px, 1.65vw, 27px);
+    line-height: 1.14;
+    letter-spacing: -0.025em;
+  }
+
+  .journey__summary {
+    margin: 0;
+    padding: 3px 0 3px 17px;
+    border-left: 2px solid #2b79b6;
+    color: #435c78;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .journey__timeline {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+    align-self: stretch;
+  }
+
+  .journey__timeline::before {
+    content: '';
+    position: absolute;
+    top: 31px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 2px;
+    background: #4b9ed7;
+  }
+
+  .journey__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .journey__milestone {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 62px;
+    height: 62px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #e5f2fb;
+    box-shadow: 0 2px 7px #17365c12;
+  }
+
+  .journey__milestone img {
+    display: block;
+    width: 85%;
+    height: 75%;
+    object-fit: contain;
+  }
+
+  h3 {
+    margin: 0 0 3px;
+    font-size: clamp(13px, 1.15vw, 17px);
+    line-height: 1.2;
+  }
+
+  .journey__period {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: #526e8a;
+  }
+
+  .journey__focus {
+    margin: 0 0 6px;
+    font-size: 12px;
+    line-height: 1.25;
+    font-weight: 800;
+    color: #175f95;
+  }
+
+  .journey__detail {
+    margin: 0;
+    max-width: 245px;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #52677d;
+  }
+
+  @media (max-width: 1180px) {
+    .journey__inner { grid-template-columns: 1fr; gap: 24px; }
+    .journey__intro { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+    .journey__summary { max-width: 450px; }
+  }
+
+  @media (max-width: 600px) {
+    .journey__inner { width: 92%; padding: 20px 16px; }
+    .journey__intro { grid-template-columns: 1fr; gap: 14px; }
+    .journey__title-group h2 br { display: none; }
+    .journey__timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 10px; }
+    .journey__timeline::before { display: none; }
+    .journey__stage { padding: 12px 8px; border: 1px solid #e1edf5; border-radius: 12px; background: #f6fafd; }
+    .journey__milestone { width: 54px; height: 54px; margin-top: -7px; }
+    .journey__detail { font-size: 11px; }
+  }
+</style>

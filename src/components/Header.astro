@@ -3,19 +3,139 @@
 
 <header class="site-header">
   <div class="container header-content">
+    <a href="/" class="logo">Peter Morris</a>
 
-    <a href="/" class="logo">
-      Peter Morris
-    </a>
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-controls="site-navigation"
+      aria-expanded="false"
+    >
+      <span></span><span></span><span></span>
+    </button>
 
-    <nav aria-label="Main navigation">
+    <nav id="site-navigation" aria-label="Main navigation">
       <a href="/#expertise">Expertise</a>
       <a href="/project-management/">Project Management</a>
+      <a href="/commercial-management/">Commercial Management</a>
       <a href="/about">About</a>
       <a href="/experience">Experience</a>
       <a href="/certifications-education">Certifications &amp; Education</a>
       <a href="/contact">Contact</a>
     </nav>
-
   </div>
 </header>
+
+<style>
+  .site-header .menu-toggle { display: none; }
+
+  @media (max-width: 800px) {
+    .site-header .header-content {
+      position: relative;
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 0;
+      min-height: 36px;
+    }
+
+    .site-header .menu-toggle {
+      display: flex;
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      z-index: 3;
+    }
+
+    .site-header .menu-toggle span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: white;
+      border-radius: 2px;
+    }
+
+    .site-header nav {
+      display: none;
+      position: absolute;
+      top: calc(100% + 16px);
+      left: -5.56%;
+      right: -5.56%;
+      z-index: 20;
+      flex-direction: column;
+      gap: 0;
+      padding: 10px 5%;
+      background: #071a33;
+      box-shadow: 0 12px 18px rgba(0,0,0,.18);
+    }
+
+    .site-header nav.is-open { display: flex; }
+
+    .site-header nav a {
+      display: block;
+      padding: 13px 8px;
+      font-size: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+
+    .site-header nav a:last-child { border-bottom: 0; }
+    .site-header nav a[aria-current="page"] { color: white; font-weight: 700; }
+    .site-header .menu-toggle:focus-visible,
+    .site-header nav a:focus-visible { outline: 2px solid #8fc8e8; outline-offset: 3px; }
+  }
+</style>
+
+<script>
+  function initMobileNavigation() {
+    const header = document.querySelector('.site-header');
+    if (!header) return;
+    const button = header.querySelector<HTMLButtonElement>('.menu-toggle');
+    const nav = header.querySelector<HTMLElement>('#site-navigation');
+    if (!button || !nav) return;
+
+    const closeMenu = () => {
+      nav.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-label', 'Open navigation menu');
+    };
+
+    button.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      const url = new URL(link.href);
+      const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
+      const linkPath = url.pathname.replace(/\/$/, '') || '/';
+      if (linkPath !== '/' && linkPath === currentPath) link.setAttribute('aria-current', 'page');
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    document.addEventListener('click', (event) => {
+      if (!header.contains(event.target as Node)) closeMenu();
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 800) closeMenu();
+    });
+  }
+
+  initMobileNavigation();
+  document.addEventListener('astro:page-load', initMobileNavigation);
+</script>

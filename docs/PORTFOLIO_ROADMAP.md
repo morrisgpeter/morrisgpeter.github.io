@@ -709,3 +709,17 @@ This section supersedes the older Section 03 release checklist and its statement
 - [ ] Complete accessibility, source-data and disclosure checks separately.
 
 **Status:** V7 visual/content approval confirmed; build and publication not independently confirmed. Earlier roadmap entries naming **Experience in Action** as the next task are historical and should be reconciled in a future planning pass, not silently erased.
+
+
+## Commercial Management & Business Development — Header V10 checkpoint (2026-11-14)
+
+- [x] Approve desktop Commercial Management hero composition with four capability panels.
+- [x] Review Commercial Journey V7 logo-based timeline and preserve its approved wording.
+- [x] Review Header V10 mobile closed and open states, including active-page emphasis and responsive menu spacing.
+- [x] User confirmed navigation works, including desktop behavior.
+- [ ] Verify that `src/components/Header.astro`, `src/pages/expertise.astro` (if present), and the Commercial Journey component match the approved local versions; check actual paths before replacing files.
+- [ ] Inspect `git status` and `git diff`; run `npm run build`.
+- [ ] Commit and push only intended source and documentation changes; verify GitHub Actions and the public site.
+- [ ] Perform separate keyboard, screen-reader, focus-state and narrow-screen checks.
+
+**Status:** Header V10 visually and functionally accepted; build, commit/push and live deployment are not independently verified in this documentation checkpoint.

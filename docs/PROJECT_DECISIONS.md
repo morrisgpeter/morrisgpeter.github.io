@@ -1,7 +1,7 @@
 # Professional & Technical Portfolio — Decision Log
 
 **Project:** `morrisgpeter.github.io`  
-**Last updated:** 2026-11-03
+**Last updated:** 2026-11-14
 
 ## Status legend
 
@@ -556,3 +556,13 @@ When a decision is confirmed or revised:
 | D-175 | 2026-11-12 | Release boundary | Update documentation and validate build, Git diff, commit/push and live deployment separately. | Accepted (release process) | Visual approval alone does not confirm installation, deployment, accessibility or underlying data verification. |
 
 **Baseline:** Competencies in Action V7. Earlier planning references to **Experience in Action** as the next section remain historical; this checkpoint records the newly approved section without asserting that those older plans were implemented.
+
+
+## Commercial Management & Business Development — navigation and visual baseline (2026-11-14)
+
+| ID | Date | Topic | Decision / direction | Status | Rationale / notes |
+| --- | --- | --- | --- | --- | --- |
+| D-176 | 2026-11-14 | Commercial hero | Preserve the approved photographic data-center hero and four angled capability panels; do not redesign without a request. | Accepted (visual baseline) | Desktop presentation approved; mobile hero visible below the closed navigation. |
+| D-177 | 2026-11-14 | Commercial Journey | Preserve the reviewed **CommercialJourney V7** timeline with four company logos, existing company labels, dates and descriptions. | Accepted (visual baseline) | The compact Fibra symbol was preferred. Brand marks must not be regenerated inaccurately. |
+| D-178 | 2026-11-14 | Shared mobile navigation | Accept **Header V10**: centered name, hamburger control, vertically stacked menu links, separators and bold active-page state. User confirmed the navigation functions. | Accepted (functional and visual) | Mobile screenshots reviewed; desktop behavior also confirmed by the user. Retain keyboard focus indication unless accessibility review identifies a problem. |
+| D-179 | 2026-11-14 | Release verification | Treat the Header V10 and related Expertise navigation as functionally verified by the user; verify source installation, build, Git changes and public deployment independently. | Accepted (verification boundary) | Do not equate a working local view with a completed GitHub Pages release. |

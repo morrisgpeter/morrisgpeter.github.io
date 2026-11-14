@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommercialJourney from '../components/expertise/CommercialJourney.astro';
+import { Target, ChartNoAxesCombined, Layers3, Handshake } from '@lucide/astro';
+
+const pillars = [
+  { icon: 'target', label: 'Business Development' },
+  { icon: 'chart', label: 'Sales Management' },
+  { icon: 'layers', label: 'Bid & Proposal' },
+  { icon: 'handshake', label: 'Commercial Execution' },
+];
+---
+<BaseLayout title="Commercial Management & Business Development | Peter Morris" description="Commercial management, business development, sales management and bid leadership in technical markets.">
+  <main id="main-content" class="commercial-page">
+    <section class="commercial-hero" aria-labelledby="commercial-title">
+      <div class="commercial-hero__inner">
+        <div class="commercial-hero__copy">
+          <p class="eyebrow">AREA OF EXPERTISE</p>
+          <h1 id="commercial-title">Commercial Management &amp;<br /> Business Development</h1>
+          <p class="lead">From opportunities to executed business — combining technical expertise, commercial strategy, and delivery focus.</p>
+        </div>
+        <div class="commercial-hero__pillars" aria-label="Commercial expertise: business development, sales management, bid and proposal, and commercial execution">
+          {pillars.map((pillar) => (
+            <div class="pillar">
+              <div class="pillar__icon" aria-hidden="true">
+                {pillar.icon === 'target' && <Target size="100%" strokeWidth={1.75} />}
+                {pillar.icon === 'chart' && <ChartNoAxesCombined size="100%" strokeWidth={1.75} />}
+                {pillar.icon === 'layers' && <Layers3 size="100%" strokeWidth={1.75} />}
+                {pillar.icon === 'handshake' && <Handshake size="100%" strokeWidth={1.75} />}
+              </div>
+              <span class="pillar__label">{pillar.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    <CommercialJourney />
+  </main>
+</BaseLayout>
+<style>
+  .commercial-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #102b50;
+    background: #dcecf8;
+    border-bottom: 1px solid #d0e1ee;
+  }
+  /* Background image: public/images/commercial-data-center.jpg.
+     Layered gradients preserve readability if the image is absent. */
+  .commercial-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(90deg, #f4f9ff 0%, #edf6fd 27%, #e7f2fbdc 43%, #bcdcf26b 62%, #06244a16 100%),
+      url('/images/commercial-data-center.jpg');
+    background-size: cover;
+    background-position: center 43%;
+  }
+  .commercial-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, #dcecf87d, transparent 58%);
+    pointer-events: none;
+  }
+  .commercial-hero__inner {
+    width: min(1480px, 94%);
+    margin: auto;
+    min-height: 290px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(560px, 1fr);
+    align-items: center;
+    gap: 26px;
+    padding: 30px 0;
+  }
+  .commercial-hero__copy { position: relative; z-index: 1; }
+  .eyebrow { margin: 0 0 12px; color: #146ab2; font-size: 13px; letter-spacing: .15em; font-weight: 800; }
+  h1 { margin: 0 0 16px; font-size: clamp(32px, 3.05vw, 49px); line-height: 1.12; letter-spacing: -.035em; }
+  .lead { margin: 0; padding-left: 15px; border-left: 3px solid #1978c8; color: #29496b; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.5; max-width: 680px; }
+  .commercial-hero__pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    min-height: 164px;
+    gap: 0;
+    filter: drop-shadow(0 8px 20px #082c4b20);
+  }
+  .pillar {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 23px 13px 22px;
+    background: #e9f5fff0;
+    border: 1px solid #ffffffb3;
+    clip-path: polygon(11% 0, 100% 0, 89% 100%, 0 100%);
+    margin-left: -7px;
+  }
+  .pillar:first-child { margin-left: 0; clip-path: polygon(11% 0, 100% 0, 89% 100%, 0 100%); }
+  .pillar:nth-child(even) { background: #d8eaf9ef; }
+  .pillar__icon { width: 49px; height: 49px; color: #102c55; }
+  .pillar__icon :global(svg) { display: block; width: 100%; height: 100%; }
+  .pillar__label { color: #0c2347; font-size: clamp(13px, 1.05vw, 17px); line-height: 1.2; font-weight: 800; max-width: 138px; }
+  @media (max-width: 1100px) {
+    .commercial-hero__inner { grid-template-columns: 1fr; gap: 26px; }
+    .commercial-hero__pillars { width: min(760px, 100%); }
+    .commercial-hero::before { background-position: 62% center; }
+  }
+  @media (max-width: 600px) {
+    .commercial-hero__inner { width: 90%; padding: 34px 0; }
+    .commercial-hero h1 br { display: none; }
+    .commercial-hero__pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; filter: none; }
+    .pillar, .pillar:first-child { margin: 0; min-height: 130px; padding: 18px 15px; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+    .pillar__icon { width: 40px; height: 40px; }
+    .pillar__label { font-size: 14px; }
+    .commercial-hero::before { background-image: linear-gradient(90deg, #f4f9fff0, #d8eaf9bd), url('/images/commercial-data-center.jpg'); }
+  }
+</style>

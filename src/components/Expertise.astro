@@ -30,8 +30,8 @@
         </div>
       </article>
 
-      <article class="expertise-card">
-        <h3>Commercial Leadership</h3>
+      <article class="expertise-card commercial-expertise-card">
+        <h3><a class="commercial-card-link" href="/commercial-management/">Commercial Leadership</a></h3>
         <p>
           Connecting customer needs with business opportunities,
           developing solutions and building lasting relationships.
@@ -42,28 +42,33 @@
 </section>
 
 <style>
-  .project-expertise-card {
+  .project-expertise-card,
+  .commercial-expertise-card {
     position: relative;
   }
 
-  .project-card-link {
+  .project-card-link,
+  .commercial-card-link {
     color: inherit;
     text-decoration: none;
   }
 
-  .project-card-link::after {
+  .project-card-link::after,
+  .commercial-card-link::after {
     content: '';
     position: absolute;
     inset: 0;
     z-index: 1;
   }
 
-  .project-card-link:focus-visible {
+  .project-card-link:focus-visible,
+  .commercial-card-link:focus-visible {
     outline: 3px solid #216fe0;
     outline-offset: 4px;
   }
 
-  .project-expertise-card:focus-within {
+  .project-expertise-card:focus-within,
+  .commercial-expertise-card:focus-within {
     outline: 2px solid #216fe0;
     outline-offset: 3px;
   }

@@ -3,7 +3,7 @@
 **Project:** Peter Morris professional and technical portfolio  
 **Repository:** `morrisgpeter/morrisgpeter.github.io`  
 **Live site:** `https://morrisgpeter.github.io/`  
-**Last updated:** 2026-11-03
+**Last updated:** 2026-11-14
 
 ## Purpose
 
@@ -493,3 +493,12 @@ This was a **project-planning metadata and issue-documentation update**, not a c
 **Release boundary:** Desktop/mobile visual approval does not verify a successful production build, local installation, Git commit/push, GitHub Actions deployment, accessibility or evidence review. The local repository is not available in this workspace; confirm exact component filename and matrix values against the approved V7 source before any code change.
 
 **Next actions:** update project documentation, run `npm run build`, inspect Git changes, publish intentionally changed files and verify the live page.
+
+
+## Commercial Management & Business Development — responsive navigation checkpoint (2026-11-14)
+
+- **Page hero:** retain the approved desktop presentation: data-center photographic background, left-aligned positioning and four angled translucent capability panels (Business Development, Sales Management, Bid & Proposal, Commercial Execution). The mobile screenshot confirms the hero begins immediately below the closed header.
+- **My Commercial Journey:** preserve the approved V7 company-logo timeline (Telenge, Aton, Fibra Engenharia, ABB), its existing captions and copy, and the responsive layout. The compact Fibra symbol is preferred; do not recreate or distort original brand marks.
+- **Expertise navigation:** the updated expertise page/navigation implementation was reported functional by the user. Preserve the current links and labels.
+- **Shared Header V10:** user confirmed the mobile menu opens and closes correctly and that navigation is functioning. Closed state shows centered name and menu button; open state displays vertically stacked links with separators and highlights the current Commercial Management page. Desktop navigation was also confirmed functional.
+- **Release boundary:** functional and visual confirmation does not independently establish a production build, Git commit/push, deployment or accessibility audit. Check the actual repository diff before installing or publishing any additional changes.

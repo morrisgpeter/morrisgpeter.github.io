@@ -3,7 +3,7 @@
 **Project:** Peter Morris professional and technical portfolio  
 **Repository:** `morrisgpeter/morrisgpeter.github.io`  
 **Live site:** `https://morrisgpeter.github.io/`  
-**Last updated:** 2026-11-14
+**Last updated:** 2026-12-14
 
 ## Purpose
 
@@ -502,3 +502,14 @@ This was a **project-planning metadata and issue-documentation update**, not a c
 - **Expertise navigation:** the updated expertise page/navigation implementation was reported functional by the user. Preserve the current links and labels.
 - **Shared Header V10:** user confirmed the mobile menu opens and closes correctly and that navigation is functioning. Closed state shows centered name and menu button; open state displays vertically stacked links with separators and highlights the current Commercial Management page. Desktop navigation was also confirmed functional.
 - **Release boundary:** functional and visual confirmation does not independently establish a production build, Git commit/push, deployment or accessibility audit. Check the actual repository diff before installing or publishing any additional changes.
+
+## Commercial Management — Business Development V8 and Sales Management V2 (2026-12-14)
+
+**Current approved Commercial Management baseline:** Commercial Journey V7, Business Development V8 and Sales Management V2. Preserve previously approved hero and navigation.
+
+- **Business Development V8:** Aton and Fibra initiatives arranged around business growth; Forest Fire Monitoring links to `/cases/forest-fire-monitoring/`. User confirmed the link works locally.
+- **Sales Management V2:** compact responsive presentation, with a conceptual five-stage funnel (Leads, Qualified, Proposal, Negotiation, Contract) and an explicitly illustrative Forecast vs Actual chart using P1–P6. No invented conversion counts, historical financial figures or annual Fibra data. Preserve approved source and desktop/mobile layout.
+- **Next MVP section:** Bid & Proposal Management.
+- **Post-MVP:** recover and validate historical Fibra funnel/conversion and forecast/actual sales data before introducing measured charts.
+
+**Release boundary:** the earlier hero/navigation checkpoint was built, pushed and verified live by the user. Do not infer publication of later Business Development or Sales Management changes without separate verification.

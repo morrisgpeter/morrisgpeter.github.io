@@ -1,7 +1,7 @@
 # Professional & Technical Portfolio — Decision Log
 
 **Project:** `morrisgpeter.github.io`  
-**Last updated:** 2026-11-14
+**Last updated:** 2026-12-14
 
 ## Status legend
 
@@ -566,3 +566,16 @@ When a decision is confirmed or revised:
 | D-177 | 2026-11-14 | Commercial Journey | Preserve the reviewed **CommercialJourney V7** timeline with four company logos, existing company labels, dates and descriptions. | Accepted (visual baseline) | The compact Fibra symbol was preferred. Brand marks must not be regenerated inaccurately. |
 | D-178 | 2026-11-14 | Shared mobile navigation | Accept **Header V10**: centered name, hamburger control, vertically stacked menu links, separators and bold active-page state. User confirmed the navigation functions. | Accepted (functional and visual) | Mobile screenshots reviewed; desktop behavior also confirmed by the user. Retain keyboard focus indication unless accessibility review identifies a problem. |
 | D-179 | 2026-11-14 | Release verification | Treat the Header V10 and related Expertise navigation as functionally verified by the user; verify source installation, build, Git changes and public deployment independently. | Accepted (verification boundary) | Do not equate a working local view with a completed GitHub Pages release. |
+
+## Commercial Management — Business Development V8 and Sales Management V2 (2026-12-14)
+
+| ID | Date | Topic | Decision / direction | Status | Rationale / notes |
+| --- | --- | --- | --- | --- | --- |
+| D-180 | 2026-12-14 | Business Development V8 | Preserve the approved Aton/Fibra business development visualization and functional Forest Fire Monitoring case link, without an arrow. | Accepted | User confirmed local link functionality. |
+| D-181 | 2026-12-14 | Sales Management funnel | Use five conceptual stages: Leads, Qualified, Proposal, Negotiation, Contract; omit invented counts and conversion rates. | Accepted | Historical pipeline data is unavailable for the MVP. |
+| D-182 | 2026-12-14 | Forecast vs Actual | Use explicitly illustrative P1–P6 periods, blue actual bars and orange dashed forecast line, without historical financial values or specific years. | Accepted | Do not represent illustrative data as Fibra performance. |
+| D-183 | 2026-12-14 | Sales Management V2 | Preserve the approved compact responsive layout, with two desktop panels and stacked mobile presentation. | Accepted | Freeze the reviewed iteration; verify release separately. |
+| D-184 | 2026-12-14 | Historical sales evidence | Defer recovery and validation of Fibra pipeline/conversion and forecast/actual sales data to post-MVP. | Accepted (deferred) | Replace illustrative visuals only after source validation and review. |
+| D-185 | 2026-12-14 | Next section | Proceed to Bid & Proposal Management. | Accepted (sequence) | Preserve approved components. |
+
+**Release boundary:** visual approval is not confirmation of publication of the latest components. The date above records this documentation checkpoint, not necessarily the original approval date.

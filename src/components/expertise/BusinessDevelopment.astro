@@ -1,0 +1,141 @@
+---
+import { Rocket, Trees, Network, Zap, Sun, Video, RadioTower, Settings, Gauge, HousePlug } from '@lucide/astro';
+
+const aton = [
+  { title: 'Forest Fire Monitoring', icon: Trees, href: '/cases/forest-fire-monitoring/' },
+  { title: 'CFTV', icon: Video },
+  { title: 'Structured Cabling', icon: Network },
+  { title: 'Radio Contracts', icon: RadioTower },
+];
+const fibra = [
+  { title: 'Recloser Automation', icon: Zap },
+  { title: 'Substation Automation', icon: Settings },
+  { title: 'Solar Generation', icon: Sun },
+  { title: 'SCADA', icon: Gauge },
+  { title: 'Smart Metering', icon: HousePlug },
+];
+---
+
+<section class="business" aria-labelledby="business-title">
+  <div class="business__inner">
+    <header class="business__header">
+      <span class="business__icon" aria-hidden="true"><Rocket size={29} strokeWidth={1.75} /></span>
+      <div>
+        <p class="business__eyebrow">COMMERCIAL EXPERTISE</p>
+        <h2 id="business-title">Business Development</h2>
+        <p class="business__subtitle">Identifying opportunities, developing solutions and expanding into new markets.</p>
+      </div>
+    </header>
+
+    <div class="business__diagram" aria-label="Business development initiatives across Aton Engenharia and Fibra Engenharia">
+      <svg class="business__flows" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="aton-flow" x1="0" x2="1"><stop offset="0" stop-color="#1b936f" stop-opacity=".12"/><stop offset="1" stop-color="#1b936f" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="fibra-flow" x1="0" x2="1"><stop offset="0" stop-color="#287cbd" stop-opacity=".55"/><stop offset="1" stop-color="#287cbd" stop-opacity=".12"/></linearGradient>
+        </defs>
+        <path class="business__flow--aton" d="M 320 90 C 400 90, 399 180, 500 210 M 320 165 C 405 165, 410 195, 500 210 M 320 255 C 405 255, 410 225, 500 210 M 320 330 C 400 330, 399 240, 500 210" />
+        <path class="business__flow--fibra" d="M 500 210 C 600 180, 600 65, 680 65 M 500 210 C 600 190, 600 137, 680 137 M 500 210 C 605 210, 610 210, 680 210 M 500 210 C 600 230, 600 283, 680 283 M 500 210 C 600 240, 600 355, 680 355" />
+      </svg>
+
+      <div class="business__group business__group--aton">
+        <div class="business__group-heading"><span class="business__company-logo"><img src="/images/aton/aton-symbol.svg" alt="" loading="lazy" /></span><div><span class="business__group-label">BUSINESS DEVELOPMENT</span><h3>Aton Engenharia</h3></div><span class="business__count">04</span></div>
+        <ul class="business__items">
+          {aton.map((item) => { const Icon = item.icon; return <li class="business__item">{item.href ? (
+            <a class="business__item-link" href={item.href} aria-label={`${item.title} — view case study`}>
+              <span class="business__item-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.8} /></span><span>{item.title}</span>
+            </a>
+          ) : (
+            <><span class="business__item-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.8} /></span><span>{item.title}</span></>
+          )}</li>; })}
+        </ul>
+      </div>
+
+      <div class="business__hub" aria-label="New Business and Portfolio Expansion">
+        <span class="business__hub-overline">FROM OPPORTUNITIES TO BUSINESS GROWTH</span>
+        <strong>New Business<br />&amp; Portfolio<br />Expansion</strong>
+        <span class="business__hub-mark" aria-hidden="true"><Rocket size={22} strokeWidth={1.6} /></span>
+      </div>
+
+      <div class="business__group business__group--fibra">
+        <div class="business__group-heading"><span class="business__company-logo"><img src="/images/fibra logo.png" alt="" loading="lazy" /></span><div><span class="business__group-label">BUSINESS CREATION &amp; SCALE</span><h3>Fibra Engenharia</h3></div><span class="business__count">05</span></div>
+        <ul class="business__items">
+          {fibra.map((item) => { const Icon = item.icon; return <li class="business__item"><span class="business__item-icon" aria-hidden="true"><Icon size={24} strokeWidth={1.8} /></span><span>{item.title}</span></li>; })}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .business { padding: 12px 0 22px; background: #f4f8fc; color: #15345b; }
+  .business__inner { width: min(1440px, 94%); margin: 0 auto; padding: 26px 28px 30px; background: #fff; border: 1px solid #dce8f3; border-radius: 18px; box-shadow: 0 8px 22px #17365c08; }
+  .business__header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .business__icon { display: grid; place-items: center; flex: 0 0 52px; height: 52px; color: #13795c; background: #e2f5ed; border-radius: 14px; }
+  .business__eyebrow { margin: 0 0 3px; color: #1475b6; font-size: 11px; font-weight: 800; letter-spacing: .085em; }
+  h2 { margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.16; letter-spacing: -.025em; }
+  .business__subtitle { margin: 7px 0 0; color: #435c78; font-size: 14px; line-height: 1.45; }
+  .business__diagram { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .78fr) minmax(0, 1fr); align-items: start; gap: clamp(18px, 3vw, 52px); padding: 8px 14px 12px; border-radius: 22px; background: radial-gradient(ellipse at 50% 50%, #eaf3fa 0%, #f7fbfe 35%, #fff 75%); isolation: isolate; }
+  .business__flows { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  .business__flows path { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+  .business__flow--aton { stroke: url(#aton-flow); }
+  .business__flow--fibra { stroke: url(#fibra-flow); }
+  .business__group { min-width: 0; padding: 16px; border: 1px solid #e2ebf3; border-radius: 20px; background: #ffffffed; box-shadow: 0 10px 25px #193f5f0b; }
+  .business__group--aton { border-top: 3px solid #289b77; }
+  .business__group--fibra { border-top: 3px solid #3186c9; }
+  .business__group-heading { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; }
+  .business__company-logo { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #eef8f3; }
+  .business__group--fibra .business__company-logo { background: #edf5fc; }
+  .business__company-logo img { display: block; max-width: 27px; max-height: 27px; width: auto; height: auto; object-fit: contain; }
+  .business__group-label { font-size: 9px; letter-spacing: .095em; font-weight: 800; color: #68809a; }
+  .business__group-heading h3 { margin: 2px 0 0; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.2; }
+  .business__count { margin-left: auto; color: #a4b7c9; font-weight: 800; font-size: 20px; }
+  .business__items { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+  .business__item { display: flex; align-items: center; gap: 11px; min-height: 59px; padding: 9px 12px; background: linear-gradient(95deg, #f0faf6, #fff 85%); border: 1px solid #e2f1e9; border-radius: 12px; font-size: clamp(12px, 1vw, 15px); font-weight: 750; line-height: 1.25; }
+  .business__item:has(.business__item-link) { position: relative; z-index: 2; padding: 0; transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+  .business__item:has(.business__item-link):hover { background: linear-gradient(95deg, #e6f7ee, #f8fffb 85%); border-color: #57b89a; box-shadow: 0 4px 14px #147c5b18; transform: translateY(-1px); }
+  .business__item:has(.business__item-link):focus-within { outline: 2px solid #147c5b; outline-offset: 3px; }
+  .business__item-link { position: relative; z-index: 3; cursor: pointer; pointer-events: auto; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 57px; padding: 9px 12px; color: inherit; text-decoration: none; border-radius: inherit; }
+  .business__item-link:focus-visible { outline: none; }
+  .business__group--fibra .business__item { background: linear-gradient(95deg, #eff7fe, #fff 85%); border-color: #e2eef9; }
+  .business__item-icon { flex: 0 0 37px; height: 37px; display: grid; place-items: center; border-radius: 10px; background: #dff3e9; color: #147c5b; }
+  .business__group--fibra .business__item-icon { background: #e0effc; color: #1d77b8; }
+  .business__hub { position: relative; justify-self: center; align-self: center; width: min(100%, 250px); aspect-ratio: 1; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; padding: 18px; text-align: center; color: #fff; background: linear-gradient(145deg, #4485b2 0%, #235b87 50%, #10375d 100%); border: 7px solid #eaf3fa; box-shadow: 0 15px 35px #163f622c, inset 0 1px 0 #ffffff4a; }
+  .business__hub::after { content: ''; position: absolute; inset: 12px; border: 1px solid #ffffff24; border-radius: 50%; pointer-events: none; }
+  .business__hub-overline { font-size: 8px; letter-spacing: .07em; line-height: 1.35; font-weight: 800; color: #d0e7f7; }
+  .business__hub strong { font-size: clamp(18px, 1.8vw, 25px); line-height: 1.18; letter-spacing: -.03em; }
+  .business__hub-mark { opacity: .8; }
+  @media (max-width: 1000px) {
+    .business__diagram { grid-template-columns: minmax(0, 1fr) minmax(155px, .65fr) minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+    .business__group { padding: 12px; }
+    .business__item { gap: 7px; padding: 8px; }
+    .business__item-link { gap: 7px; padding: 8px; }
+    .business__item-icon { flex-basis: 32px; height: 32px; }
+    .business__hub { border-width: 5px; }
+    .business__hub-overline { font-size: 8px; }
+  }
+  @media (max-width: 740px) {
+    .business__inner { width: 92%; padding: 20px 16px; }
+    .business__header { align-items: flex-start; gap: 11px; margin-bottom: 18px; }
+    .business__icon { flex-basis: 44px; height: 44px; }
+    .business__subtitle { font-size: 13px; }
+    .business__diagram { display: flex; flex-direction: column; gap: 10px; padding: 4px 0; background: none; }
+    .business__flows { display: none; }
+    .business__hub { order: 0; width: 162px; gap: 7px; padding: 12px; border-width: 5px; }
+    .business__hub strong { font-size: 17px; }
+    .business__hub-overline { font-size: 7px; }
+    .business__hub-mark svg { width: 18px; height: 18px; }
+    .business__group { width: 100%; }
+    .business__group--aton { order: 1; }
+    .business__group--fibra { order: 2; }
+    .business__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .business__item { min-height: 52px; padding: 7px 9px; }
+    .business__item-link { min-height: 50px; padding: 7px 9px; }
+  }
+  @media (max-width: 430px) {
+    .business__items { grid-template-columns: 1fr; }
+    .business__item { min-height: 46px; padding: 6px 9px; }
+    .business__item-link { min-height: 44px; padding: 6px 9px; }
+    .business__items { gap: 7px; }
+    .business__group-heading { margin-bottom: 10px; }
+  }
+</style>

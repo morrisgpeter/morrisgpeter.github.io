@@ -723,3 +723,17 @@ This section supersedes the older Section 03 release checklist and its statement
 - [ ] Perform separate keyboard, screen-reader, focus-state and narrow-screen checks.
 
 **Status:** Header V10 visually and functionally accepted; build, commit/push and live deployment are not independently verified in this documentation checkpoint.
+
+## Commercial Management — Business Development V8 and Sales Management V2 (2026-12-14)
+
+- [x] Approve Business Development V8, including the Forest Fire Monitoring case link.
+- [x] Approve Sales Management V2, with conceptual funnel and illustrative forecast chart.
+- [ ] Next: develop Bid & Proposal Management for MVP v1.0.
+- [ ] Verify the current Sales Management build, commit/push and live deployment separately.
+
+### Post-MVP enhancements
+
+- [ ] Recover historical Fibra sales pipeline and stage-conversion data; validate definitions before replacing the conceptual funnel.
+- [ ] Recover historical Fibra forecast and actual sales data (2012–2018, subject to availability); validate periods, units and comparable measures before replacing the illustrative chart.
+
+Neither historical-data enhancement blocks MVP completion.

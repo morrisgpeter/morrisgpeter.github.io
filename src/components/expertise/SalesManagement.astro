@@ -1,0 +1,61 @@
+---
+import { ChartNoAxesCombined } from '@lucide/astro';
+const stages = ['Leads', 'Qualified', 'Proposal', 'Negotiation', 'Contract'];
+const colors = ['#1458a6', '#087fbe', '#258eae', '#248b96', '#237d60'];
+const actual = [35, 70, 48, 85, 132, 132];
+const forecast = [47, 62, 80, 105, 122, 150];
+---
+<section class="sales" aria-labelledby="sales-title">
+  <div class="sales__inner">
+    <header class="sales__header">
+      <span class="sales__icon" aria-hidden="true"><ChartNoAxesCombined size={29} strokeWidth={1.75} /></span>
+      <div><p class="sales__eyebrow">COMMERCIAL EXPERTISE</p><h2 id="sales-title">Sales Management</h2><p class="sales__subtitle">Managing the sales cycle, pipeline, forecast and customer relationships.</p></div>
+    </header>
+    <div class="sales__grid">
+      <figure class="sales__panel">
+        <h3>Sales Pipeline</h3>
+        <svg viewBox="0 0 320 235" role="img" aria-label="Conceptual sales funnel: Leads, Qualified, Proposal, Negotiation, Contract. No quantitative data.">
+          {stages.map((stage,i) => <g><path d={`M ${12+i*19} ${10+i*44} H ${308-i*19} L ${290-i*19} ${49+i*44} H ${30+i*19} Z`} fill={colors[i]} stroke-linejoin="round"/><text x="160" y={35+i*44} text-anchor="middle" fill="white" font-size="14" font-weight="700">{stage}</text></g>)}
+        </svg>
+        <figcaption>Conceptual opportunity management lifecycle</figcaption>
+      </figure>
+      <figure class="sales__panel">
+        <h3>Sales Forecast vs. Actual</h3>
+        <svg viewBox="0 0 320 235" role="img" aria-label="Illustrative comparison of forecast and actual sales across six hypothetical periods. Not historical data.">
+          <rect x="65" y="10" width="12" height="10" rx="2" fill="#2589cf"/><text x="82" y="19" font-size="11">Actual</text>
+          <path d="M155 15 H180" stroke="#b77919" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="167" cy="15" r="3" fill="#b77919"/><text x="187" y="19" font-size="11">Forecast</text>
+          {[55,95,135,175].map(y => <line x1="18" x2="306" y1={y} y2={y} stroke="#e2ebf3"/>)}
+          {actual.map((h,i) => <rect x={27+i*47} y={205-h} width="29" height={h} rx="3" fill="#2589cf"/>)}
+          <polyline points={forecast.map((h,i) => `${41.5+i*47},${205-h}`).join(' ')} fill="none" stroke="#b77919" stroke-width="2.5" stroke-dasharray="5 4"/>
+          {forecast.map((h,i) => <circle cx={41.5+i*47} cy={205-h} r="4" fill="#b77919"/>)}
+          <line x1="18" x2="306" y1="205" y2="205" stroke="#94a3b8"/>
+          {actual.map((_,i) => <text x={41.5+i*47} y="224" text-anchor="middle" font-size="11">P{i+1}</text>)}
+        </svg>
+        <figcaption>Illustrative example — not historical sales data</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+<style>
+.sales { padding: 12px 0 22px; background: #f4f8fc; color: #15345b; }
+.sales__inner { width: min(1440px, 94%); margin: 0 auto; padding: 26px 28px 30px; background: #fff; border: 1px solid #dce8f3; border-radius: 18px; box-shadow: 0 8px 22px #17365c08; box-sizing: border-box; }
+.sales__header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.sales__icon { display: grid; place-items: center; flex: 0 0 52px; height: 52px; color: #1d77b8; background: #e0effc; border-radius: 14px; }
+.sales__eyebrow { margin: 0 0 3px; color: #1475b6; font-size: 11px; font-weight: 800; letter-spacing: .085em; }
+h2 { margin: 0; font-size: clamp(22px, 2vw, 30px); line-height: 1.16; letter-spacing: -.025em; }
+.sales__subtitle { margin: 7px 0 0; color: #435c78; font-size: 14px; line-height: 1.45; }
+.sales__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; padding: 8px 14px 12px; }
+.sales__panel { min-width: 0; margin: 0; padding: 18px; border: 1px solid #e2ebf3; border-top: 3px solid #3186c9; border-radius: 20px; background: linear-gradient(145deg,#f4f9fe,#fff 65%); box-shadow: 0 10px 25px #193f5f0b; text-align: center; }
+h3 { margin: 0 0 12px; font-size: clamp(17px,1.35vw,21px); line-height: 1.2; }
+.sales__panel svg { display: block; width: 100%; max-width: 420px; height: auto; margin: auto; }
+.sales__panel svg text:not([fill]) { fill: #435c78; }
+figcaption { margin-top: 10px; color: #435c78; font-size: 12px; line-height: 1.45; }
+@media (max-width: 740px) {
+.sales__inner { width: 92%; padding: 20px 16px; }
+.sales__header { align-items: flex-start; gap: 11px; margin-bottom: 18px; }
+.sales__icon { flex-basis: 44px; height: 44px; }
+.sales__subtitle { font-size: 13px; }
+.sales__grid { grid-template-columns: 1fr; gap: 12px; padding: 4px 0; }
+.sales__panel { padding: 14px; }
+}
+</style>
